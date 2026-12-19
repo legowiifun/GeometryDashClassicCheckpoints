@@ -1,0 +1,23 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "legowiifun.classic-mode-checkpoints",
+	"name": "Classic Mode Checkpoints",
+	"version": "v1.0.0",
+	"developer": "legowiifun",
+	"description": "Allows creating checkpoints in classic mode.",
+	"dependencies": {
+		"geode.node-ids": ">=v1.23.3",
+		"alphalaneous.level-storage-api": ">=1.1.0"
+	},
+	"tags": [
+		"editor",
+		"utility",
+		"gameplay"
+	]
+}

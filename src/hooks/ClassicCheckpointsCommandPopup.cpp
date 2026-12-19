@@ -1,0 +1,44 @@
+#include "ClassicCheckpointsCommandPopup.hpp"
+
+cocos2d::CCNode* ClassicCheckpointsCommandPopup::getLastButton() {
+    CCNode* I1=getChildByIDRecursive("content-layer");
+    if (I1==nullptr) {
+        return nullptr;
+    }
+    CCNode* I2=I1->getChildByIndex(0);
+    if (I2==nullptr) {
+        return nullptr;
+    }
+    return I2->getChildByIndex(-1);
+}
+
+void ClassicCheckpointsCommandPopup::onBuildWindowContent() {
+    EditorCommandsPopup::onBuildWindowContent();
+    if ((Mod::get()->getSettingValue<std::string>("loopVersion")) == "separate buttons") {
+        addCommandButton("Create Checkpoint",EditorCommand::CreateLoop);
+        layoutCommandButtons();
+    }
+}
+
+void ClassicCheckpointsCommandPopup::addCommandButton(const char *p0, EditorCommand p1) {
+    EditorCommandsPopup::addCommandButton(p0, p1);
+    CCNode* btn=getLastButton();
+    if (btn==nullptr) {
+        return;
+    }
+    std::string name=std::string(p0);
+    if (name=="Create Checkpoint") {
+        btn->setID("create-checkpoint"_spr);
+    }
+}
+
+void ClassicCheckpointsCommandPopup::onCommand(cocos2d::CCObject *sender) {
+    CCNode* node=(CCNode*)sender;
+    if (node!=nullptr) {
+        if (node->getID()=="create-checkpoint"_spr) {
+            
+            return;
+        }
+    }
+    EditorCommandsPopup::onCommand(sender);
+}
