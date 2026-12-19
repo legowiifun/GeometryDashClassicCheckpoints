@@ -1,0 +1,22 @@
+/**
+ * Include the Geode headers.
+ */
+#include <Geode/Geode.hpp>
+#include <Geode/modify/EditorCommandsPopup.hpp>
+#include <Geode/modify/LevelEditorLayer.hpp>
+#include <Geode/Enums.hpp>
+ /**
+  * Brings cocos2d and all Geode namespaces to the current scope.
+  */
+using namespace geode::prelude;
+
+/**
+* A test, to determine where certain coordinates are on the screen
+*/
+class $modify(LevelEditorLayer) {
+    GameObject* createObject(int key, cocos2d::CCPoint position, bool noUndo) {
+        GameObject* ret = LevelEditorLayer::createObject(key, position, noUndo);
+        geode::log::debug("Creating object at position ({},{})",position.x,position.y);
+        return ret;
+    }
+};

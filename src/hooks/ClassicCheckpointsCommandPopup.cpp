@@ -14,10 +14,8 @@ cocos2d::CCNode* ClassicCheckpointsCommandPopup::getLastButton() {
 
 void ClassicCheckpointsCommandPopup::onBuildWindowContent() {
     EditorCommandsPopup::onBuildWindowContent();
-    if ((Mod::get()->getSettingValue<std::string>("loopVersion")) == "separate buttons") {
-        addCommandButton("Create Checkpoint",EditorCommand::CreateLoop);
-        layoutCommandButtons();
-    }
+    addCommandButton("Create Checkpoint",EditorCommand::CreateLoop);
+    layoutCommandButtons();
 }
 
 void ClassicCheckpointsCommandPopup::addCommandButton(const char *p0, EditorCommand p1) {
@@ -36,7 +34,8 @@ void ClassicCheckpointsCommandPopup::onCommand(cocos2d::CCObject *sender) {
     CCNode* node=(CCNode*)sender;
     if (node!=nullptr) {
         if (node->getID()=="create-checkpoint"_spr) {
-            
+            ClassicCheckpointsEditorUI* UI = (ClassicCheckpointsEditorUI*)m_editorUI;
+            UI->createCheckpoint();
             return;
         }
     }
