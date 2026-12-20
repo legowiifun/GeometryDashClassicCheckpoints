@@ -19,9 +19,9 @@ class $modify(LevelEditorLayer) {
         geode::log::debug("Creating object at position ({},{}). Object={}",position.x,position.y,ret);
         return ret;
     }*/
-    std::string getSongIDs(bool& multipleSongs) {
+    /*std::string getSongIDs(bool& multipleSongs) {
         std::string ret = LevelEditorLayer::getSongIDs(multipleSongs);
         geode::log::debug("Getting song IDs: multipleSongs={},ret={}",multipleSongs,ret);
         return ret;
-    }
+    }*/
 };

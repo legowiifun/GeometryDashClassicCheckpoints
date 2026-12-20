@@ -17,6 +17,7 @@ void ClassicCheckpointsEditorUI::createCheckpointObj(CCPoint p) {
     }
 }
 void ClassicCheckpointsEditorUI::createItemPersistenceTrigger(CCPoint p, int ID) {
+    geode::log::debug("Creating trigger at {}",p.y);
     GameObject* obj = m_editorLayer->createObject(3641, p, false);
     if (obj->m_objectID == 3641) {
         ItemTriggerGameObject* item = static_cast<ItemTriggerGameObject*>(obj);
@@ -56,7 +57,6 @@ void ClassicCheckpointsEditorUI::createTeleportTrigger(CCPoint p, int targetID, 
         m_editorLayer->refreshSpecial(teleport);
     }
 }
-//TODO
 void ClassicCheckpointsEditorUI::createSongTrigger(CCPoint p, int groupToAddTo) {
     GameObject* obj = m_editorLayer->createObject(1934, p, false);
     if (obj->m_objectID == 1934) {
@@ -65,14 +65,14 @@ void ClassicCheckpointsEditorUI::createSongTrigger(CCPoint p, int groupToAddTo) 
         song->m_isSpawnTriggered=true;
         bool F=false;
         std::string songIDs=m_editorLayer->getSongIDs(F);
-        geode::log::debug("Song IDs={}",songIDs);
+        //geode::log::debug("Song IDs={}",songIDs);
         Result<int,NumParseError> ID=numFromString<int>(songIDs);
         if (ID.isOk()) {
             song->m_soundID=ID.unwrap();
         }
-        //ONLY THING LEFT!
-        song->m_start=5000;
-        //song->updateStartPos();
+        float time=m_editorLayer->timeForPos(p, 0, 0, true, groupToAddTo);
+        //geode::log::debug("Time for position = {}",time);
+        song->m_start=(int)(time*1000);
         m_editorLayer->refreshSpecial(song);
     }
 }
@@ -107,13 +107,15 @@ void ClassicCheckpointsEditorUI::createCheckpoint() {
     //useful for getting IDs
     const std::unordered_set<int> set;
     //CREATE A CHECKPOINT
-    //Determine if need to create item persistence trigger
+    //Determine if need to create item persistence trigger - UH OH! Does not always work!
     CCArray* persistencePosArr=m_editorLayer->objectsAtPosition(persistencePos);
     bool flag=false;
     int itemID;
+    geode::log::debug("Going through array with size {}",persistencePosArr->count());
     for (int i=0;i<persistencePosArr->count()&&!flag;i++) {
         GameObject* obj = (GameObject*) persistencePosArr->objectAtIndex(i);
         if (obj!=nullptr) {
+            geode::log::debug("Found item with item ID {}",obj->m_objectID);
             if (obj->m_objectID==3641) {
                 ItemTriggerGameObject* item = static_cast<ItemTriggerGameObject*>(obj);
                 itemID=item->m_itemID;
