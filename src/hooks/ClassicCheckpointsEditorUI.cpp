@@ -26,16 +26,44 @@ void ClassicCheckpointsEditorUI::createItemPersistenceTrigger(CCPoint p, int ID)
     }
 }
 void ClassicCheckpointsEditorUI::createInstantCountTrigger(CCPoint p, int itemID, int targetID, int targetCount) {
-
+    GameObject* obj = m_editorLayer->createObject(1811, p, false);
+    if (obj->m_objectID == 1811) {
+        CountTriggerGameObject* count = static_cast<CountTriggerGameObject*>(obj);
+        count->m_itemID=itemID;
+        count->m_targetGroupID=targetID;
+        count->m_pickupCount=targetCount;
+        count->m_activateGroup=true;
+        m_editorLayer->refreshSpecial(count);
+    }
 }
 void ClassicCheckpointsEditorUI::createToggleTrigger(CCPoint p, int groupID, int groupToAddTo) {
-
+    GameObject* obj = m_editorLayer->createObject(1049, p, false);
+    if (obj->m_objectID == 1049) {
+        EffectGameObject* toggle = static_cast<EffectGameObject*>(obj);
+        toggle->m_targetGroupID=groupID;
+        toggle->addToGroup(groupToAddTo);
+        m_editorLayer->refreshSpecial(toggle);
+    }
 }
 void ClassicCheckpointsEditorUI::createTeleportTrigger(CCPoint p, int targetID, int groupToAddTo) {
-
+    GameObject* obj = m_editorLayer->createObject(3022, p, false);
+    if (obj->m_objectID == 3022) {
+        TeleportPortalObject* teleport = static_cast<TeleportPortalObject*>(obj);
+        teleport->m_isSpawnTriggered=true;
+        teleport->m_targetGroupID=targetID;
+        teleport->addToGroup(groupToAddTo);
+        m_editorLayer->refreshSpecial(teleport);
+    }
 }
 void ClassicCheckpointsEditorUI::createSongTrigger(CCPoint p, int groupToAddTo) {
-
+    GameObject* obj = m_editorLayer->createObject(1934, p, false);
+    if (obj->m_objectID == 1934) {
+        SongTriggerGameObject* song = static_cast<SongTriggerGameObject*>(obj);
+        song->addToGroup(groupToAddTo);
+        song->m_isSpawnTriggered=true;
+        song->updateStartPos();
+        m_editorLayer->refreshSpecial(song);
+    }
 }
 void ClassicCheckpointsEditorUI::createPickupTrigger(CCPoint p, int groupToAddTo, int itemID) {
     GameObject* obj = m_editorLayer->createObject(1817, p, false);
@@ -117,4 +145,5 @@ void ClassicCheckpointsEditorUI::createCheckpoint() {
         //Song - 1934, songTriggerGameObject
         //Toggle - 1049, EffectGameObject
         //Checkpoint - 2063, CheckpointGameObject
+        //Teleport - 3022, TeleportPortalObject
 }
