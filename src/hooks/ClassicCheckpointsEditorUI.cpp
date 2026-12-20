@@ -56,14 +56,16 @@ void ClassicCheckpointsEditorUI::createTeleportTrigger(CCPoint p, int targetID, 
         m_editorLayer->refreshSpecial(teleport);
     }
 }
+//TODO
 void ClassicCheckpointsEditorUI::createSongTrigger(CCPoint p, int groupToAddTo) {
     GameObject* obj = m_editorLayer->createObject(1934, p, false);
     if (obj->m_objectID == 1934) {
         SongTriggerGameObject* song = static_cast<SongTriggerGameObject*>(obj);
         song->addToGroup(groupToAddTo);
         song->m_isSpawnTriggered=true;
-        
-        song->updateStartPos();
+        song->m_soundID=10003154;
+        song->m_start=5000;
+        //song->updateStartPos();
         m_editorLayer->refreshSpecial(song);
     }
 }
@@ -159,7 +161,7 @@ void ClassicCheckpointsEditorUI::createCheckpoint() {
     createSongTrigger(p, spawnGroup);
     //create instant count trigger at x=15, y=-2145 - item ID=itemID, target ID=spawnGroup, equals, set to compareCount
     createInstantCountTrigger(comparePos, itemID, spawnGroup, compareCount);
-    //IDs
+    //object IDs and groups
         //item persist - 3641, ItemTriggerGameObject
         //Pickup - 1817, CountTriggerGameObject
         //Instant Count - 1811, CountTriggerGameObject
