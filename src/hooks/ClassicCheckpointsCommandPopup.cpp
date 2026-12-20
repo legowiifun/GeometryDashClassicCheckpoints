@@ -1,5 +1,6 @@
 #include "ClassicCheckpointsCommandPopup.hpp"
 
+//Get the last button - copied from BetterSpawnLoop
 cocos2d::CCNode* ClassicCheckpointsCommandPopup::getLastButton() {
     CCNode* I1=getChildByIDRecursive("content-layer");
     if (I1==nullptr) {
@@ -14,7 +15,9 @@ cocos2d::CCNode* ClassicCheckpointsCommandPopup::getLastButton() {
 
 void ClassicCheckpointsCommandPopup::onBuildWindowContent() {
     EditorCommandsPopup::onBuildWindowContent();
-    addCommandButton("Create Checkpoint",EditorCommand::CreateLoop);
+    if ((Mod::get()->getSettingValue<bool>("enable"))) {
+        addCommandButton("Create Checkpoint",EditorCommand::CreateLoop);
+    }
     layoutCommandButtons();
 }
 

@@ -18,5 +18,20 @@
 		"editor",
 		"utility",
 		"gameplay"
-	]
+	],
+	"settings": {
+		"enable":{
+			"type": "bool",
+			"default":true,
+			"name": "enable the mod",
+			"description": "Enable or disable the mod"
+		}
+	},
+	"issues": {
+		"info": "Please report bugs to my GitHub",
+		"url": "https://github.com/legowiifun/GeometryDashClassicCheckpoints/issues"
+	},
+	"links": {
+		"source": "https://github.com/legowiifun/GeometryDashClassicCheckpoints"
+	}
 }

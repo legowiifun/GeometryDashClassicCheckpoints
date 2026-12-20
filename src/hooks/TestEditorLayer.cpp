@@ -24,4 +24,9 @@ class $modify(LevelEditorLayer) {
         geode::log::debug("Getting song IDs: multipleSongs={},ret={}",multipleSongs,ret);
         return ret;
     }*/
+    CCArray* objectsAtPosition(cocos2d::CCPoint position) {
+        CCArray* ret = LevelEditorLayer::objectsAtPosition(position);
+        geode::log::debug("Calling objectsAtPostion with position ({},{}). Returning {}",position.x,position.y,ret);
+        return ret;
+    }
 };
