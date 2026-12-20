@@ -13,6 +13,13 @@ using namespace geode::prelude;
 
 class $modify(ClassicCheckpointsEditorUI, EditorUI) {
     bool init(LevelEditorLayer* editorLayer);
+    //create needed objects
+    void createCheckpointObj(CCPoint p);
+    void createItemPersistenceTrigger(CCPoint p, int ID);
+    void createInstantCountTrigger(CCPoint p, int itemID, int targetID, int targetCount);
+    void createToggleTrigger(CCPoint p, int groupID, int groupToAddTo);
+    void createTeleportTrigger(CCPoint p, int targetID, int groupToAddTo);
+    void createSongTrigger(CCPoint p, int groupToAddTo);
 
     /**
     * Main mod logic - creates a checkpoint

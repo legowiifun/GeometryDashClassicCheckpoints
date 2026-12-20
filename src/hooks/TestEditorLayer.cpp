@@ -16,7 +16,7 @@ using namespace geode::prelude;
 class $modify(LevelEditorLayer) {
     GameObject* createObject(int key, cocos2d::CCPoint position, bool noUndo) {
         GameObject* ret = LevelEditorLayer::createObject(key, position, noUndo);
-        geode::log::debug("Creating object at position ({},{})",position.x,position.y);
+        geode::log::debug("Creating object at position ({},{}). Object={}",position.x,position.y,ret);
         return ret;
     }
 };
