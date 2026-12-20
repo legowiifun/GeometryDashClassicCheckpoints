@@ -20,7 +20,7 @@ class $modify(ClassicCheckpointsEditorUI, EditorUI) {
     void createToggleTrigger(CCPoint p, int groupID, int groupToAddTo);
     void createTeleportTrigger(CCPoint p, int targetID, int groupToAddTo);
     void createSongTrigger(CCPoint p, int groupToAddTo);
-    void createPickupTrigger(CCPoint p, int groupToAddTo, int itemID);
+    void createPickupTrigger(CCPoint p, int groupToAddTo, int itemID, int amountToAdd);
 
     /**
     * Main mod logic - creates a checkpoint

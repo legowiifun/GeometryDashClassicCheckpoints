@@ -42,6 +42,7 @@ void ClassicCheckpointsEditorUI::createToggleTrigger(CCPoint p, int groupID, int
         EffectGameObject* toggle = static_cast<EffectGameObject*>(obj);
         toggle->m_targetGroupID=groupID;
         toggle->addToGroup(groupToAddTo);
+        toggle->m_isSpawnTriggered=true;
         m_editorLayer->refreshSpecial(toggle);
     }
 }
@@ -61,18 +62,20 @@ void ClassicCheckpointsEditorUI::createSongTrigger(CCPoint p, int groupToAddTo) 
         SongTriggerGameObject* song = static_cast<SongTriggerGameObject*>(obj);
         song->addToGroup(groupToAddTo);
         song->m_isSpawnTriggered=true;
+        
         song->updateStartPos();
         m_editorLayer->refreshSpecial(song);
     }
 }
-void ClassicCheckpointsEditorUI::createPickupTrigger(CCPoint p, int groupToAddTo, int itemID) {
+void ClassicCheckpointsEditorUI::createPickupTrigger(CCPoint p, int groupToAddTo, int itemID, int amountToAdd) {
     GameObject* obj = m_editorLayer->createObject(1817, p, false);
     if (obj->m_objectID == 1817) {
         CountTriggerGameObject* pickup = static_cast<CountTriggerGameObject*>(obj);
         pickup->m_itemID=itemID;
         pickup->addToGroup(groupToAddTo);
         pickup->m_isTouchTriggered=true;
-        pickup->m_pickupCount=1;
+        pickup->m_pickupCount=amountToAdd;
+        pickup->m_isOverride=true;
         m_editorLayer->refreshSpecial(pickup);
     }
 }
@@ -118,7 +121,6 @@ void ClassicCheckpointsEditorUI::createCheckpoint() {
 
     //ITEM ID IS SET
     
-    int spawnGroup;
     //if you do, place it at x=-15, y=-2145, set item ID
     //if you don't, get the item persistence trigger and the item ID
     
@@ -130,14 +132,33 @@ void ClassicCheckpointsEditorUI::createCheckpoint() {
     //create checkpoint object at location
     createCheckpointObj(checkpointPos);
 
-    //create pickup trigger at location - item ID=itemID, count=1, set to touch triggered, addToGroup pickupGroup
-    createPickupTrigger(checkpointPos, pickupGroup, itemID);
-    //create toggle trigger above location - Group=pickupGroup, spawn triggered, addToGroup spawnGroup
-    //create teleport trigger one step above toggle trigger - group ID=pickupGroup, spawn triggered, addToGroup spawnGroup
-    //create song trigger one step above teleport trigger - spawn triggered, addToGroup spawnGroup, other settings are TODO
     //get all objects at x=15, y=-2145
-    //create instant count trigger at x=15, y=-2145 - item ID=itemID, target ID=spawnGroup, equals, set to # of objects retrieved in previous step
+    CCArray* instantCountPosArr=m_editorLayer->objectsAtPosition(comparePos);
+    int compareCount=1;
+    for (int i=0;i<instantCountPosArr->count();i++) {
+        GameObject* obj = (GameObject*) instantCountPosArr->objectAtIndex(i);
+        if (obj!=nullptr) {
+            if (obj->m_objectID==1811) {
+                compareCount++;
+            }
+        }
+    }
 
+    //create pickup trigger at location - item ID=itemID, count=1, set to touch triggered, addToGroup pickupGroup
+    createPickupTrigger(checkpointPos, pickupGroup, itemID,compareCount);
+    //create toggle trigger above location - Group=pickupGroup, spawn triggered, addToGroup spawnGroup
+    int spawnGroup=m_editorLayer->getNextFreeGroupID(set);
+    CCPoint p;
+    p.setPoint(checkpointPos.x,checkpointPos.y+180);
+    createToggleTrigger(p,pickupGroup,spawnGroup);
+    //create teleport trigger one step above toggle trigger - group ID=pickupGroup, spawn triggered, addToGroup spawnGroup
+    p.setPoint(checkpointPos.x,checkpointPos.y+210);
+    createTeleportTrigger(p, pickupGroup, spawnGroup);
+    //create song trigger one step above teleport trigger - spawn triggered, addToGroup spawnGroup, other settings are TODO
+    p.setPoint(checkpointPos.x,checkpointPos.y+240);
+    createSongTrigger(p, spawnGroup);
+    //create instant count trigger at x=15, y=-2145 - item ID=itemID, target ID=spawnGroup, equals, set to compareCount
+    createInstantCountTrigger(comparePos, itemID, spawnGroup, compareCount);
     //IDs
         //item persist - 3641, ItemTriggerGameObject
         //Pickup - 1817, CountTriggerGameObject
