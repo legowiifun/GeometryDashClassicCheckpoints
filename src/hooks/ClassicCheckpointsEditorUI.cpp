@@ -9,7 +9,12 @@ bool ClassicCheckpointsEditorUI::init(LevelEditorLayer* editorLayer) {
 }
 
 void ClassicCheckpointsEditorUI::createCheckpointObj(CCPoint p) {
-
+    GameObject* obj = m_editorLayer->createObject(2063, p, false);
+    if (obj->m_objectID == 2063) {
+        CheckpointGameObject* checkpoint = static_cast<CheckpointGameObject*>(obj);
+        checkpoint->m_isTouchTriggered=true;
+        m_editorLayer->refreshSpecial(checkpoint);
+    }
 }
 void ClassicCheckpointsEditorUI::createItemPersistenceTrigger(CCPoint p, int ID) {
     GameObject* obj = m_editorLayer->createObject(3641, p, false);
@@ -32,14 +37,25 @@ void ClassicCheckpointsEditorUI::createTeleportTrigger(CCPoint p, int targetID, 
 void ClassicCheckpointsEditorUI::createSongTrigger(CCPoint p, int groupToAddTo) {
 
 }
-
+void ClassicCheckpointsEditorUI::createPickupTrigger(CCPoint p, int groupToAddTo, int itemID) {
+    GameObject* obj = m_editorLayer->createObject(1817, p, false);
+    if (obj->m_objectID == 1817) {
+        CountTriggerGameObject* pickup = static_cast<CountTriggerGameObject*>(obj);
+        pickup->m_itemID=itemID;
+        pickup->addToGroup(groupToAddTo);
+        pickup->m_isTouchTriggered=true;
+        pickup->m_pickupCount=1;
+        m_editorLayer->refreshSpecial(pickup);
+    }
+}
 /**
 * Main mod logic - creates a checkpoint
 */
 void ClassicCheckpointsEditorUI::createCheckpoint() {
-    //if have more than one object selected, return - Try again!
+    //if have more than one object selected, return
     if (getSelectedObjects()->count()!=1) {
-        TextAlertPopup::create("Please try again only selecting one object",0.5,0.5,60,"bigFont.fnt");
+        //FIND A WAY TO NOTIFY THE PLAYER
+        return;
     }
 
     CCPoint persistencePos;
@@ -84,7 +100,10 @@ void ClassicCheckpointsEditorUI::createCheckpoint() {
     //get location of selected object
     CCPoint checkpointPos=objAtPos->getPosition();
     //create checkpoint object at location
+    createCheckpointObj(checkpointPos);
+
     //create pickup trigger at location - item ID=itemID, count=1, set to touch triggered, addToGroup pickupGroup
+    createPickupTrigger(checkpointPos, pickupGroup, itemID);
     //create toggle trigger above location - Group=pickupGroup, spawn triggered, addToGroup spawnGroup
     //create teleport trigger one step above toggle trigger - group ID=pickupGroup, spawn triggered, addToGroup spawnGroup
     //create song trigger one step above teleport trigger - spawn triggered, addToGroup spawnGroup, other settings are TODO
