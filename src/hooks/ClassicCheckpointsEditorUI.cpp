@@ -63,7 +63,14 @@ void ClassicCheckpointsEditorUI::createSongTrigger(CCPoint p, int groupToAddTo) 
         SongTriggerGameObject* song = static_cast<SongTriggerGameObject*>(obj);
         song->addToGroup(groupToAddTo);
         song->m_isSpawnTriggered=true;
-        song->m_soundID=10003154;
+        bool F=false;
+        std::string songIDs=m_editorLayer->getSongIDs(F);
+        geode::log::debug("Song IDs={}",songIDs);
+        Result<int,NumParseError> ID=numFromString<int>(songIDs);
+        if (ID.isOk()) {
+            song->m_soundID=ID.unwrap();
+        }
+        //ONLY THING LEFT!
         song->m_start=5000;
         //song->updateStartPos();
         m_editorLayer->refreshSpecial(song);

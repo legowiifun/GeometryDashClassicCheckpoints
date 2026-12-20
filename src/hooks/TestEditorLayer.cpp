@@ -14,9 +14,14 @@ using namespace geode::prelude;
 * A test, to determine where certain coordinates are on the screen
 */
 class $modify(LevelEditorLayer) {
-    GameObject* createObject(int key, cocos2d::CCPoint position, bool noUndo) {
+    /*GameObject* createObject(int key, cocos2d::CCPoint position, bool noUndo) {
         GameObject* ret = LevelEditorLayer::createObject(key, position, noUndo);
         geode::log::debug("Creating object at position ({},{}). Object={}",position.x,position.y,ret);
+        return ret;
+    }*/
+    std::string getSongIDs(bool& multipleSongs) {
+        std::string ret = LevelEditorLayer::getSongIDs(multipleSongs);
+        geode::log::debug("Getting song IDs: multipleSongs={},ret={}",multipleSongs,ret);
         return ret;
     }
 };
