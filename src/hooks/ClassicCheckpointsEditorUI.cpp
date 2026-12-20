@@ -94,7 +94,13 @@ void ClassicCheckpointsEditorUI::createPickupTrigger(CCPoint p, int groupToAddTo
 void ClassicCheckpointsEditorUI::createCheckpoint() {
     //if have more than one object selected, return
     if (getSelectedObjects()->count()!=1) {
-        //FIND A WAY TO NOTIFY THE PLAYER
+        if (getSelectedObjects()->count()==0) {
+            Notification* notif = geode::Notification::create("Select an object where your checkpoint will be placed", CCSprite::create(),0.5f);
+            notif->show();
+        } else {
+            Notification* notif = geode::Notification::create("You currently have too many objects selected.", CCSprite::create(),0.5f);
+            notif->show();
+        }
         return;
     }
 
@@ -143,7 +149,7 @@ void ClassicCheckpointsEditorUI::createCheckpoint() {
     //create checkpoint object at location
     createCheckpointObj(checkpointPos);
 
-    //get all objects at x=15, y=-2145
+    //get all objects at x=15, y=-2145 - sometimes it looks at -2235 for some reason?
     CCArray* instantCountPosArr=m_editorLayer->objectsAtPosition(comparePos);
     int compareCount=1;
     for (int i=0;i<instantCountPosArr->count();i++) {
