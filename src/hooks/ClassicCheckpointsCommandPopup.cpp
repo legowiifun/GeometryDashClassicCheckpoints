@@ -27,6 +27,7 @@ void ClassicCheckpointsCommandPopup::addCommandButton(const char *p0, EditorComm
     if (btn==nullptr) {
         return;
     }
+    //get p0, if it is the new button then set the node ID
     std::string name=std::string(p0);
     if (name=="Create Checkpoint") {
         btn->setID("create-checkpoint"_spr);
@@ -37,6 +38,7 @@ void ClassicCheckpointsCommandPopup::onCommand(cocos2d::CCObject *sender) {
     CCNode* node=(CCNode*)sender;
     if (node!=nullptr) {
         if (node->getID()=="create-checkpoint"_spr) {
+            //if it is the correct button, create the checkpoint
             ClassicCheckpointsEditorUI* UI = (ClassicCheckpointsEditorUI*)m_editorUI;
             UI->createCheckpoint();
             return;

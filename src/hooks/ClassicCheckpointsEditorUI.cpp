@@ -1,13 +1,5 @@
 #include "ClassicCheckpointsEditorUI.hpp"
 
-bool ClassicCheckpointsEditorUI::init(LevelEditorLayer* editorLayer) {
-    if (!EditorUI::init(editorLayer)) {
-        return false;
-    }
-    
-    return true;
-}
-
 void ClassicCheckpointsEditorUI::createCheckpointObj(CCPoint p) {
     GameObject* obj = m_editorLayer->createObject(2063, p, false);
     if (obj->m_objectID == 2063) {
@@ -63,6 +55,7 @@ void ClassicCheckpointsEditorUI::createSongTrigger(CCPoint p, int groupToAddTo) 
         SongTriggerGameObject* song = static_cast<SongTriggerGameObject*>(obj);
         song->addToGroup(groupToAddTo);
         song->m_isSpawnTriggered=true;
+        //Get the primary song for the level - this mod does not support automatically setting up song triggers for levels with multiple songs
         bool F=false;
         std::string songIDs=m_editorLayer->getSongIDs(F);
         //geode::log::debug("Song IDs={}",songIDs);
@@ -70,6 +63,7 @@ void ClassicCheckpointsEditorUI::createSongTrigger(CCPoint p, int groupToAddTo) 
         if (ID.isOk()) {
             song->m_soundID=ID.unwrap();
         }
+        //Get the time for the position in the level
         float time=m_editorLayer->timeForPos(p, 0, 0, true, groupToAddTo);
         //geode::log::debug("Time for position = {}",time);
         song->m_start=(int)(time*1000);
@@ -104,6 +98,7 @@ void ClassicCheckpointsEditorUI::createCheckpoint() {
         return;
     }
 
+    //create position objects for important locations
     CCPoint persistencePos;
     persistencePos.setPoint(-15, -2145);
     CCPoint comparePos;
@@ -112,7 +107,8 @@ void ClassicCheckpointsEditorUI::createCheckpoint() {
     GameObject* objAtPos = static_cast<GameObject*>(getSelectedObjects()->objectAtIndex(0));
     //useful for getting IDs
     const std::unordered_set<int> set;
-    //CREATE A CHECKPOINT
+
+
     //Determine if need to create item persistence trigger - UH OH! Does not always work!
     CCArray* persistencePosArr=m_editorLayer->objectsAtPosition(persistencePos);
     bool flag=false;
@@ -129,19 +125,13 @@ void ClassicCheckpointsEditorUI::createCheckpoint() {
             }
         }
     }
-    //check the flag
+    //if there is not an item persistence trigger - create one
     if (!flag) {
-        //There is not an item persistence trigger - create one
         itemID=m_editorLayer->getNextFreeItemID(set);
         createItemPersistenceTrigger(persistencePos, itemID);
     }
-
     //ITEM ID IS SET
     
-    //if you do, place it at x=-15, y=-2145, set item ID
-    //if you don't, get the item persistence trigger and the item ID
-    
-    //Afterwards
     //get pickup group and spawn groups
     int pickupGroup=m_editorLayer->getNextFreeGroupID(set);
     //get location of selected object
