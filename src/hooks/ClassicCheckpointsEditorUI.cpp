@@ -9,7 +9,7 @@ void ClassicCheckpointsEditorUI::createCheckpointObj(CCPoint p) {
     }
 }
 void ClassicCheckpointsEditorUI::createItemPersistenceTrigger(CCPoint p, int ID) {
-    geode::log::debug("Creating trigger at {}",p.y);
+    //geode::log::debug("Creating trigger at {}",p.y);
     GameObject* obj = m_editorLayer->createObject(3641, p, false);
     if (obj->m_objectID == 3641) {
         ItemTriggerGameObject* item = static_cast<ItemTriggerGameObject*>(obj);
@@ -107,12 +107,12 @@ void ClassicCheckpointsEditorUI::createCheckpoint() {
     GameObject* objAtPos = static_cast<GameObject*>(getSelectedObjects()->objectAtIndex(0));
     //useful for getting IDs
     const std::unordered_set<int> set;
-
+    int itemID;
 
     //Determine if need to create item persistence trigger - UH OH! Does not always work!
-    CCArray* persistencePosArr=m_editorLayer->objectsAtPosition(persistencePos);
+    /*CCArray* persistencePosArr=m_editorLayer->objectsAtPosition(persistencePos);
     bool flag=false;
-    int itemID;
+    
     geode::log::debug("Going through array with size {}",persistencePosArr->count());
     for (int i=0;i<persistencePosArr->count()&&!flag;i++) {
         GameObject* obj = (GameObject*) persistencePosArr->objectAtIndex(i);
@@ -129,7 +129,31 @@ void ClassicCheckpointsEditorUI::createCheckpoint() {
     if (!flag) {
         itemID=m_editorLayer->getNextFreeItemID(set);
         createItemPersistenceTrigger(persistencePos, itemID);
+    }*/
+    
+
+    //A hacky solution to my problem - probably WAY less efficient
+    //best to do both runs through at once - for better performance
+    bool flag=false;
+    int compareCount=1;
+    for (int i=0;i<m_editorLayer->getAllObjects()->count();i++) {
+        GameObject* obj = (GameObject*) m_editorLayer->getAllObjects()->objectAtIndex(i);
+        if (obj!=nullptr) {
+            if (obj->m_positionX==persistencePos.x&&obj->m_positionY==persistencePos.y&&obj->m_objectID==3641) {
+                ItemTriggerGameObject* item = static_cast<ItemTriggerGameObject*>(obj);
+                itemID=item->m_itemID;
+                flag=true;
+            } else if (obj->m_positionX==comparePos.x&&obj->m_positionY==comparePos.y&&obj->m_objectID==1811) {
+                compareCount++;
+            }
+        }
     }
+    //if there is not an item persistence trigger - create one
+    if (!flag) {
+        itemID=m_editorLayer->getNextFreeItemID(set);
+        createItemPersistenceTrigger(persistencePos, itemID);
+    }
+
     //ITEM ID IS SET
     
     //get pickup group and spawn groups
@@ -139,8 +163,8 @@ void ClassicCheckpointsEditorUI::createCheckpoint() {
     //create checkpoint object at location
     createCheckpointObj(checkpointPos);
 
-    //get all objects at x=15, y=-2145 - sometimes it looks at -2235 for some reason?
-    CCArray* instantCountPosArr=m_editorLayer->objectsAtPosition(comparePos);
+    //get all objects at x=15, y=-2145 - sometimes it does not work? Likely the same reason that the persistence trigger does not always work
+    /*CCArray* instantCountPosArr=m_editorLayer->objectsAtPosition(comparePos);
     int compareCount=1;
     for (int i=0;i<instantCountPosArr->count();i++) {
         GameObject* obj = (GameObject*) instantCountPosArr->objectAtIndex(i);
@@ -149,7 +173,7 @@ void ClassicCheckpointsEditorUI::createCheckpoint() {
                 compareCount++;
             }
         }
-    }
+    }*/
 
     //create pickup trigger at location - item ID=itemID, count=1, set to touch triggered, addToGroup pickupGroup
     createPickupTrigger(checkpointPos, pickupGroup, itemID,compareCount);

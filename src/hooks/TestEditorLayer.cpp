@@ -11,9 +11,9 @@
 using namespace geode::prelude;
 
 /**
-* A test, to determine where certain coordinates are on the screen
+* A test class for certain things - I am keeping this in case I find a solution to my problem
 */
-class $modify(LevelEditorLayer) {
+//class $modify(LevelEditorLayer) {
     /*GameObject* createObject(int key, cocos2d::CCPoint position, bool noUndo) {
         GameObject* ret = LevelEditorLayer::createObject(key, position, noUndo);
         geode::log::debug("Creating object at position ({},{}). Object={}",position.x,position.y,ret);
@@ -24,9 +24,9 @@ class $modify(LevelEditorLayer) {
         geode::log::debug("Getting song IDs: multipleSongs={},ret={}",multipleSongs,ret);
         return ret;
     }*/
-    CCArray* objectsAtPosition(cocos2d::CCPoint position) {
+    /*CCArray* objectsAtPosition(cocos2d::CCPoint position) {
         CCArray* ret = LevelEditorLayer::objectsAtPosition(position);
         geode::log::debug("Calling objectsAtPostion with position ({},{}). Returning {}",position.x,position.y,ret);
         return ret;
     }
-};
+};*/

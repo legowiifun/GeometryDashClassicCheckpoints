@@ -10,7 +10,7 @@
 	"name": "Classic Mode Checkpoints",
 	"version": "v1.0.0",
 	"developer": "legowiifun",
-	"description": "Allows creating checkpoints in classic mode.",
+	"description": "Allows creating checkpoints for classic mode.",
 	"dependencies": {
 		"geode.node-ids": ">=v1.23.3"
 	},
