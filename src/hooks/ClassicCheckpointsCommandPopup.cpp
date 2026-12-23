@@ -16,13 +16,18 @@ cocos2d::CCNode* ClassicCheckpointsCommandPopup::getLastButton() {
 void ClassicCheckpointsCommandPopup::onBuildWindowContent() {
     EditorCommandsPopup::onBuildWindowContent();
     if ((Mod::get()->getSettingValue<bool>("enable"))) {
+        m_fields->creatingMyButton=true;
         addCommandButton("Create Checkpoint",EditorCommand::CreateLoop);
+        m_fields->creatingMyButton=false;
     }
     layoutCommandButtons();
 }
 
 void ClassicCheckpointsCommandPopup::addCommandButton(const char *p0, EditorCommand p1) {
     EditorCommandsPopup::addCommandButton(p0, p1);
+    if (!m_fields->creatingMyButton) {
+        return;
+    }
     CCNode* btn=getLastButton();
     if (btn==nullptr) {
         return;

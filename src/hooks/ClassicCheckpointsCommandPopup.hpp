@@ -13,6 +13,9 @@
 using namespace geode::prelude;
 
 class $modify(ClassicCheckpointsCommandPopup, EditorCommandsPopup) {
+    struct Fields {
+        bool creatingMyButton = false;
+    };
     /**
     A utility function to get the last button
      */
