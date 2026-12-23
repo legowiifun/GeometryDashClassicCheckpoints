@@ -30,3 +30,4 @@ CMakeUserPresets.json
 # Other
 .cache/
 __pycache__/
+*.uxf
